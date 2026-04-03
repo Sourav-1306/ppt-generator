@@ -1,0 +1,7 @@
+pandas
+python-pptx
+pytesseract
+pdfplumber
+python-docx
+flask
+pillow
