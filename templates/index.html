@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PPT Generator PRO+</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa, #e4e8f0);
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* CONTAINER */
+.container {
+    width: 95%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* HEADINGS */
+h3 {
+    margin-bottom: 10px;
+}
+
+/* INPUTS */
+input[type="file"],
+input[type="text"],
+input[type="color"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* DRAG BOX */
+.drop-zone {
+    border: 2px dashed #ff7a18;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #666;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* DOWNLOAD */
+.download {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.download a {
+    margin: 10px;
+    padding: 10px 20px;
+    background: #333;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🚀 Smart PPT Generator PRO+
+</div>
+
+<div class="container">
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+
+<!-- FILE UPLOAD -->
+<div class="card">
+    <h3>📂 Upload File</h3>
+
+    <div class="drop-zone" onclick="document.getElementById('file').click()">
+        Drag & Drop or Click to Upload
+    </div>
+
+    <input type="file" id="file" name="file" style="display:none" required>
+</div>
+
+<!-- HEADER TEXT -->
+<div class="card">
+    <h3>📝 Header Settings</h3>
+
+    <input type="text" name="h1" placeholder="HINDI BY - REKHA MA’AM">
+    <input type="text" name="h2" placeholder="LDC | SI | CET | CLASS">
+</div>
+
+<!-- LOGO -->
+<div class="card">
+    <h3>🖼 Logo Upload</h3>
+    <input type="file" name="logo">
+</div>
+
+<!-- COLORS -->
+<div class="card">
+    <h3>🎨 Color Settings</h3>
+
+    Header Color:
+    <input type="color" name="header_color" value="#e66e0a">
+
+    H1 Color:
+    <input type="color" name="h1_color" value="#ffffff">
+
+    H2 Color:
+    <input type="color" name="h2_color" value="#ffff00">
+</div>
+
+<!-- BUTTON -->
+<button type="submit">⚡ Generate PPT</button>
+
+</form>
+
+
+
+</div>
+
+<script>
+// Drag & Drop UX
+const dropZone = document.querySelector(".drop-zone");
+
+dropZone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropZone.style.background = "#ffe0c7";
+});
+
+dropZone.addEventListener("dragleave", () => {
+    dropZone.style.background = "";
+});
+
+dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    document.getElementById("file").files = e.dataTransfer.files;
+});
+</script>
+
+</body>
+</html>
